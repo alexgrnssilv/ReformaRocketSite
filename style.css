@@ -1,0 +1,352 @@
+/*
+=====================================================================
+fiz esse css para o projeto ReformRocket, focando em clareza e organização.
+- Escrito para ser fácil de entender e manter, mesmo para quem não é designer.
+- A ideia é: você bater o olho e entender "o que", "onde" e "por quê".
+- Estrutura:
+  1) Variáveis de tema (cores e medidas)
+  2) Reset básico
+  3) Base da página (body)
+  4) Layout principal (sidebar + conteúdo)
+  5) Sidebar (título, busca, links)
+  6) Conteúdo (hero, cards, tabela)
+  7) Ajustes de interação (hover/foco)
+  8) Responsividade
+  eh isso, espero que ajude a entender como o css constrói tudo, deixei de forma formal e clara para facilitar a leitura e aprendizado.
+=====================================================================
+*/
+
+/*
+  :root = "escopo global" de variáveis css.
+  Tudo que começa com -- pode ser reutilizado no arquivo com var(--nome).
+  Vantagem: se você muda a cor aqui, muda no site inteiro.
+*/
+:root {
+  /* Cores de fundo (escuro para tema gamer) */
+  --cor-fundo-1: #0a1022;   /* tom mais escuro */
+  --cor-fundo-2: #151f3f;   /* tom um pouco mais claro */
+
+  /* Cores de superfície (cards, sidebar, blocos) */
+  --cor-superficie: #1d2852;
+  --cor-superficie-2: #111937;
+
+  /* Cores de texto */
+  --cor-texto: #eef2ff;     /* texto principal (alto contraste) */
+  --cor-texto-suave: #bcc8f5; /* texto secundário */
+
+  /* Cores de destaque */
+  --cor-destaque: #50c8ff;  /* azul neon para botões/tags */
+  --cor-destaque-2: #7ae0ff; /* variação clara do destaque */
+
+  /* Cores estruturais */
+  --cor-borda: #33457f;
+  --cor-borda-hover: #50c8ff;
+
+  /* Raios (arredondamento) para aparência moderna */
+  --raio-pequeno: 8px;
+  --raio-medio: 12px;
+  --raio-grande: 16px;
+
+  /* Espaçamentos padrão (escala consistente) */
+  --esp-1: 8px;
+  --esp-2: 12px;
+  --esp-3: 16px;
+  --esp-4: 24px;
+
+  /* Sombra suave para profundidade */
+  --sombra: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+/*
+  - margin/padding = 0 remove espaçamento automático dos navegadores.
+  - box-sizing: border-box faz largura/altura incluir padding+borda,
+    facilitando MUITO cálculos de layout.
+*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/*
+  BODY = base visual da página inteira.
+  min-height: 100vh garante altura mínima igual à tela.
+  background com gradiente dá profundidade sem complicar.
+*/
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--cor-texto);
+  min-height: 100vh;
+  line-height: 1.5;
+  background: linear-gradient(180deg, var(--cor-fundo-2), var(--cor-fundo-1));
+}
+
+/*
+  .layout = container pai de sidebar + conteúdo.
+  display:grid cria colunas.
+  300px 1fr = sidebar fixa + área flexível.
+*/
+.layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  min-height: 100vh;
+}
+
+/* =========================
+   SIDEBAR (menu lateral)
+   ========================= */
+
+.sidebar {
+  background: linear-gradient(180deg, #101836, #0e1530);
+  border-right: 1px solid var(--cor-borda);
+  padding: var(--esp-4) var(--esp-3);
+}
+
+/* Título principal da sidebar */
+.sidebar h1 {
+  font-size: clamp(1.7rem, 2.8vw, 2.1rem);
+  line-height: 1.1;
+  margin-bottom: var(--esp-1);
+  letter-spacing: 0.3px;
+}
+
+/* Frase menor abaixo do título */
+.subtitle {
+  color: var(--cor-texto-suave);
+  margin-bottom: var(--esp-4);
+}
+
+/* Label da busca: explica o campo para usuário e acessibilidade */
+.search-box label {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--cor-texto-suave);
+  margin-bottom: var(--esp-1);
+}
+
+/*
+  Linha com input + botão
+  display:flex coloca elementos lado a lado.
+*/
+.search-row {
+  display: flex;
+  gap: var(--esp-1);
+}
+
+/* Campo de busca */
+.search-row input {
+  flex: 1; /* ocupa todo espaço restante da linha */
+  padding: 10px 12px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-pequeno);
+  background-color: #0b1230;
+  color: var(--cor-texto);
+  outline: none; /* remove contorno padrão (vamos tratar no :focus) */
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Botão de busca */
+.search-row button {
+  border: none;
+  border-radius: var(--raio-pequeno);
+  padding: 10px 1px;
+  background: linear-gradient(135deg, var(--cor-destaque), var(--cor-destaque-2));
+  color: #071022;
+  font-weight: 700;
+  cursor: pointer;
+  font-weight: 100;
+  transition: transform 0.15s ease, filter 0.2s ease;
+}
+
+/* Subtítulo "Treinos por rank" */
+.sidebar h2 {
+  margin: var(--esp-4) 0 var(--esp-2);
+  font-size: 1.1rem;
+}
+
+/* Lista de links */
+.rank-links {
+  list-style: none; /* remove bolinhas */
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-1);
+}
+
+/* Cada link em formato de cartão */
+.rank-links a {
+  display: block;
+  text-decoration: none;
+  color: var(--cor-texto);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-pequeno);
+  padding: 10px 12px;
+  background-color: rgba(255, 255, 255, 0.02);
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+}
+
+/* =========================
+   CONTEÚDO PRINCIPAL
+   ========================= */
+
+.content {
+  padding: var(--esp-4);
+}
+
+/*
+  Blocos visuais principais compartilham estilo base.
+  Isso evita repetir código.
+*/
+.hero,
+.card,
+.table-section {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-medio);
+  box-shadow: var(--sombra);
+}
+
+/* HERO: seção de destaque no topo */
+.hero {
+  padding: 22px;
+  margin-bottom: var(--esp-3);
+  background-image: linear-gradient(
+    135deg,
+    rgba(80, 200, 255, 0.13),
+    rgba(255, 255, 255, 0.03)
+  );
+}
+
+/* "tag" pequena acima do título do hero */
+.tag {
+  display: inline-block;
+  margin-bottom: 6px;
+  color: var(--cor-destaque-2);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.hero h2 {
+  font-size: clamp(1.7rem, 3.8vw, 2.4rem);
+  margin-bottom: 8px;
+  line-height: 1.15;
+}
+
+.hero p {
+  color: var(--cor-texto-suave);
+  max-width: 70ch; /* limita largura do texto para leitura confortável */
+}
+
+/* Cards com informações */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(220px, 1fr));
+  gap: var(--esp-2);
+  margin-bottom: var(--esp-3);
+}
+
+.card {
+  padding: var(--esp-3);
+  background-color: var(--cor-superficie-2);
+}
+
+.card h3 {
+  margin-bottom: 6px;
+}
+
+.card p {
+  color: var(--cor-texto-suave);
+}
+
+/* Seção da tabela */
+.table-section {
+  padding: var(--esp-3);
+}
+
+.table-section h3 {
+  margin-bottom: 10px;
+}
+
+/*
+  Permite rolagem horizontal da tabela em telas pequenas.
+  Evita quebrar layout.
+*/
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px; /* mantém legibilidade das colunas */
+}
+
+th,
+td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+thead th {
+  color: var(--cor-destaque-2);
+}
+
+tbody th {
+  color: #ffd7c2;
+}
+
+/* =========================
+   INTERAÇÕES (hover/focus)
+   ========================= */
+
+/* Quando o usuário passa o mouse nos links da sidebar */
+.rank-links a:hover {
+  border-color: var(--cor-borda-hover);
+  background-color: rgba(80, 200, 255, 0.12);
+  transform: translateX(3px);
+}
+
+/* Foco do teclado no input */
+.search-row input:focus {
+  border-color: var(--cor-destaque);
+  box-shadow: 0 0 0 3px rgba(80, 200, 255, 0.2);
+}
+
+/* Hover do botão */
+.search-row button:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+/* Clique no botão */
+.search-row button:active {
+  transform: translateY(0);
+}
+
+/* =========================
+   RESPONSIVIDADE
+   ========================= */
+
+/*
+  Até 980px: sidebar vai para cima e conteúdo abaixo.
+  Também deixamos cards em 1 coluna para facilitar leitura no celular.
+*/
+@media (max-width: 980px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    border-right: none;
+    border-bottom: 1px solid var(--cor-borda);
+  }
+
+  .content {
+    padding: var(--esp-3);
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
